@@ -1,56 +1,144 @@
-# Welcome to your Expo app 👋
+# Mini LMS Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mini LMS is a React Native Expo mobile application built for the React Native Expo Developer Assignment. The app demonstrates authentication, API integration, native features, WebView integration, offline handling, local persistence, optimized lists, and state management.
 
-## Get started
 
-1. Install dependencies
+## NOTE - FreeAPI authentication may not persist demo users consistently across devices. The app includes a local fallback user store for stable demo login, but local fallback data is device-specific.
 
-   ```bash
-   npm install
-   ```
 
-2. Start the app
 
-   ```bash
-   npx expo start
-   ```
 
-In the output, you'll find options to open the app in a
+## Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- React Native with Expo
+- TypeScript
+- Expo Router
+- NativeWind
+- Zustand
+- TanStack React Query
+- Expo SecureStore
+- AsyncStorage
+- React Native WebView
+- Expo Notifications
+- Expo Image Picker
+- LegendList
+- NetInfo
+- Toast messages
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Features
 
-## Get a fresh project
+### Authentication
 
-When you're ready, run:
+- Register using FreeAPI `/api/v1/users/register`
+- Login using FreeAPI `/api/v1/users/login`
+- Logout using FreeAPI `/api/v1/users/logout`
+- Basic token refresh using `/api/v1/users/refresh-token`
+- Access and refresh tokens stored securely using Expo SecureStore
+- Auto-login on app restart
+- User-specific local data isolation
 
-```bash
-npm run reset-project
-```
+### Profile
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- Displays logged-in user's name and email
+- Profile picture update using image picker
+- Profile image saved locally per user
+- User statistics:
+  - Enrolled courses
+  - Bookmarked courses
+- Preferences:
+  - Dark mode
+  - Notifications toggle
 
-### Other setup steps
+### Course Catalog
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Fetches courses from FreeAPI `/api/v1/public/randomproducts`
+- Fetches instructors from FreeAPI `/api/v1/public/randomusers`
+- Products are treated as courses
+- Random users are treated as instructors
+- Course list includes:
+  - Course thumbnail
+  - Course title
+  - Description
+  - Instructor name
+  - Bookmark button
+  - Status badge
+- Search courses by title, description, instructor, or price
+- Pull-to-refresh
+- Optimized rendering using LegendList
 
-## Learn more
+### Course Details
 
-To learn more about developing your project with Expo, look at the following resources:
+- Full course information
+- Enroll button with visual feedback
+- Bookmark toggle with local persistence
+- Open course content in WebView
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### WebView Integration
 
-## Join the community
+- Course content rendered using a local HTML template
+- Native course data passed into WebView
+- Headers sent from native layer to WebView
+- JavaScript injection for native-to-web communication
+- WebView-to-native communication using `postMessage`
+- Lesson completion updates native course status
+- WebView error screen with retry
 
-Join our community of developers creating universal apps.
+### Native Features
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Local notifications
+- Notification permission request
+- Notification when user bookmarks 5 or more courses
+- 24-hour inactive user reminder
+- Image picker for profile photo
+- Network monitoring with offline banner
+
+### Offline Handling
+
+- Global offline banner using NetInfo
+- User-friendly error states
+- Retry mechanism for API calls
+- Timeout handling through Axios
+
+## Folder Structure
+
+```txt
+app/
+  (auth)/
+    login.tsx
+    register.tsx
+  (tabs)/
+    courses.tsx
+    bookmarks.tsx
+    profile.tsx
+    _layout.tsx
+  course/
+    [id].tsx
+    webview.tsx
+  _layout.tsx
+  index.tsx
+
+src/
+  api/
+    auth.api.ts
+    client.ts
+    courses.api.ts
+  components/
+    CourseCard.tsx
+    OfflineBanner.tsx
+  hooks/
+    useNetworkStatus.ts
+    useTheme.ts
+  services/
+    authStorage.ts
+    notificationService.ts
+  store/
+    auth.store.ts
+    course.store.ts
+    preferences.store.ts
+  theme/
+    colors.ts
+  types/
+    course.types.ts
+  utils/
+    courseMapper.ts
+    htmlTemplate.ts

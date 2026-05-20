@@ -3,14 +3,20 @@
     "name": "mini-lms",
     "slug": "mini-lms",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "minilms",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.lakshitasethi.minilms",
+       "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "This app needs access to your photo library so you can update your profile picture.",
+        "NSCameraUsageDescription": "This app needs camera access if you choose to take a profile picture."
+      }
     },
     "android": {
+      "package": "com.lakshitasethi.minilms",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -34,11 +40,27 @@
             "imageWidth": 76
           }
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-image",
+      [
+    "expo-image-picker",
+    {
+      "photosPermission": "This app needs access to your photo library so you can update your profile picture.",
+      "cameraPermission": "This app needs camera access if you choose to take a profile picture."
+    }
+  ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "ca6e73c1-af77-4485-ad6d-3921a05861b9"
+      }
+    },
+    "owner": "inknibs"
   }
 }
